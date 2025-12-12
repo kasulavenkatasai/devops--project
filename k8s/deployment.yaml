@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-beginner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-beginner
+  template:
+    metadata:
+      labels:
+        app: devops-beginner
+    spec:
+      containers:
+      - name: app
+        image: devops-beginner
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
